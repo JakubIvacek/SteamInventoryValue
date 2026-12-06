@@ -1,0 +1,36 @@
+{
+  "name": "steam-inventory-value",
+  "private": true,
+  "version": "0.1.0",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22"
+  },
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "dev:full": "vercel dev",
+    "build": "vue-tsc -b && vite build",
+    "preview": "vite preview",
+    "typecheck:api": "tsc -p tsconfig.api.json --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.58.0",
+    "@vercel/analytics": "^2.0.1",
+    "chart.js": "^4.5.1",
+    "vue": "^3.5.39",
+    "vue-i18n": "^11.4.6",
+    "vue-router": "^4.6.4"
+  },
+  "devDependencies": {
+    "@types/node": "^24.13.2",
+    "@vitejs/plugin-vue": "^6.0.7",
+    "@vue/tsconfig": "^0.9.1",
+    "tsx": "^4.20.0",
+    "typescript": "~6.0.2",
+    "vite": "^8.1.1",
+    "vitest": "^3.2.0",
+    "vue-tsc": "^3.3.5"
+  }
+}

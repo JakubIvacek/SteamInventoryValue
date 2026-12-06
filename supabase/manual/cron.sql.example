@@ -1,0 +1,64 @@
+-- NOT a migration. Copy to supabase/manual/cron.sql (gitignored), fill in the two placeholders, and run it once
+-- in the Dashboard SQL editor AFTER the edge function is deployed and manually tested.
+-- Real secret values live only in Vault, never in the repo.
+--
+-- <ref>                 = your Supabase project ref
+-- <RANDOM_32_BYTE_HEX>  = `openssl rand -hex 32`. The SAME value must be set as the edge function secret
+--                         REFRESH_SECRET (`supabase secrets set REFRESH_SECRET=...`). It is NOT the service-role key.
+
+select vault.create_secret('https://<ref>.supabase.co', 'project_url');
+select vault.create_secret('<RANDOM_32_BYTE_HEX>', 'refresh_secret');
+
+-- Every 6 h, staggered 2 min apart -> 4 Skinport calls per run, well under the 8 / 5 min limit.
+select cron.schedule('prices-730', '0 */6 * * *', $$
+  select net.http_post(
+    url := (select decrypted_secret from vault.decrypted_secrets where name = 'project_url') || '/functions/v1/refresh-prices',
+    headers := jsonb_build_object(
+      'Content-Type', 'application/json',
+      'x-refresh-secret', (select decrypted_secret from vault.decrypted_secrets where name = 'refresh_secret')),
+    body := '{"app_id":730}'::jsonb,
+    timeout_milliseconds := 120000)
+$$);
+
+select cron.schedule('prices-570', '2 */6 * * *', $$
+  select net.http_post(
+    url := (select decrypted_secret from vault.decrypted_secrets where name = 'project_url') || '/functions/v1/refresh-prices',
+    headers := jsonb_build_object(
+      'Content-Type', 'application/json',
+      'x-refresh-secret', (select decrypted_secret from vault.decrypted_secrets where name = 'refresh_secret')),
+    body := '{"app_id":570}'::jsonb,
+    timeout_milliseconds := 120000)
+$$);
+
+select cron.schedule('prices-440', '4 */6 * * *', $$
+  select net.http_post(
+    url := (select decrypted_secret from vault.decrypted_secrets where name = 'project_url') || '/functions/v1/refresh-prices',
+    headers := jsonb_build_object(
+      'Content-Type', 'application/json',
+      'x-refresh-secret', (select decrypted_secret from vault.decrypted_secrets where name = 'refresh_secret')),
+    body := '{"app_id":440}'::jsonb,
+    timeout_milliseconds := 120000)
+$$);
+
+select cron.schedule('prices-252490', '6 */6 * * *', $$
+  select net.http_post(
+    url := (select decrypted_secret from vault.decrypted_secrets where name = 'project_url') || '/functions/v1/refresh-prices',
+    headers := jsonb_build_object(
+      'Content-Type', 'application/json',
+      'x-refresh-secret', (select decrypted_secret from vault.decrypted_secrets where name = 'refresh_secret')),
+    body := '{"app_id":252490}'::jsonb,
+    timeout_milliseconds := 120000)
+$$);
+
+-- Daily FX (ECB publishes ~16:00 CET on workdays).
+select cron.schedule('fx-daily', '30 5 * * *', $$
+  select net.http_post(
+    url := (select decrypted_secret from vault.decrypted_secrets where name = 'project_url') || '/functions/v1/refresh-prices',
+    headers := jsonb_build_object(
+      'Content-Type', 'application/json',
+      'x-refresh-secret', (select decrypted_secret from vault.decrypted_secrets where name = 'refresh_secret')),
+    body := '{"fx":true}'::jsonb,
+    timeout_milliseconds := 60000)
+$$);
+
+select cron.schedule('housekeeping', '*/30 * * * *', $$ select public.housekeeping() $$);
