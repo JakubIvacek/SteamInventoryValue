@@ -135,3 +135,22 @@
   --z-overlay: 20;
   --z-grain: 30;
 }
+
+/* CJK: Bricolage and JetBrains Mono have no CJK glyphs, so Noto Sans SC/JP fills them in. Chosen per page
+   language so Japanese never renders shared Han characters with Chinese glyph shapes. Latin text keeps
+   Bricolage; negative display tracking is dropped because it crowds CJK characters. */
+:root:lang(zh-CN) {
+  --font-display: 'Bricolage Grotesque Variable', 'Noto Sans SC Variable', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  --font-body: 'Bricolage Grotesque Variable', 'Noto Sans SC Variable', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  --font-mono: 'JetBrains Mono Variable', 'Noto Sans SC Variable', ui-monospace, monospace;
+}
+:root:lang(ja) {
+  --font-display: 'Bricolage Grotesque Variable', 'Noto Sans JP Variable', 'Hiragino Sans', 'Yu Gothic', sans-serif;
+  --font-body: 'Bricolage Grotesque Variable', 'Noto Sans JP Variable', 'Hiragino Sans', 'Yu Gothic', sans-serif;
+  --font-mono: 'JetBrains Mono Variable', 'Noto Sans JP Variable', ui-monospace, monospace;
+}
+:root:lang(zh-CN),
+:root:lang(ja) {
+  --tracking-display: 0;
+  --tracking-tight: 0;
+}

@@ -7,6 +7,8 @@ import pl from './locales/pl'
 import es from './locales/es'
 import ptBR from './locales/pt-BR'
 import ru from './locales/ru'
+import zhCN from './locales/zh-CN'
+import ja from './locales/ja'
 
 /** `short` is the compact label shown in the language button on narrow screens. */
 export const SUPPORTED_LOCALES = [
@@ -18,6 +20,8 @@ export const SUPPORTED_LOCALES = [
   { code: 'es', label: 'Español', short: 'ES' },
   { code: 'pt-BR', label: 'Português (Brasil)', short: 'PT' },
   { code: 'ru', label: 'Русский', short: 'RU' },
+  { code: 'zh-CN', label: '简体中文', short: '中文' },
+  { code: 'ja', label: '日本語', short: 'JA' },
 ] as const
 
 export type LocaleCode = (typeof SUPPORTED_LOCALES)[number]['code']
@@ -32,6 +36,8 @@ const BCP47: Record<LocaleCode, string> = {
   es: 'es-ES',
   'pt-BR': 'pt-BR',
   ru: 'ru-RU',
+  'zh-CN': 'zh-CN',
+  ja: 'ja-JP',
 }
 
 export const toIntlLocale = (code: LocaleCode): string => BCP47[code]
@@ -94,6 +100,6 @@ export const i18n = createI18n({
   legacy: false,
   locale: loadPersistedLocale(),
   fallbackLocale: DEFAULT_LOCALE,
-  messages: { en, sk, cs, de, pl, es, 'pt-BR': ptBR, ru },
+  messages: { en, sk, cs, de, pl, es, 'pt-BR': ptBR, ru, 'zh-CN': zhCN, ja },
   pluralRules: Object.fromEntries(SUPPORTED_LOCALES.map((l) => [l.code, intlPluralRule(BCP47[l.code])])),
 })

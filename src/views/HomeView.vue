@@ -114,6 +114,8 @@ async function submit() {
   align-items: start;
   padding-top: var(--space-4);
 }
+/* Chinese has no word spaces to wrap at, so keep words like 库存 whole and break only at the spaces around "Steam". */
+h1:lang(zh-CN) { word-break: keep-all; }
 h1 {
   font-size: var(--text-display);
   line-height: var(--leading-tight);

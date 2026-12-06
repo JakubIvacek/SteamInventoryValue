@@ -10,6 +10,8 @@ import pl from '../assets/flags/pl.svg'
 import es from '../assets/flags/es.svg'
 import br from '../assets/flags/br.svg'
 import ru from '../assets/flags/ru.svg'
+import cn from '../assets/flags/cn.svg'
+import jp from '../assets/flags/jp.svg'
 
 const FLAGS: Record<LocaleCode, string> = {
   en: gb,
@@ -20,6 +22,8 @@ const FLAGS: Record<LocaleCode, string> = {
   es,
   'pt-BR': br,
   ru,
+  'zh-CN': cn,
+  ja: jp,
 }
 const TYPEAHEAD_RESET_MS = 500
 
