@@ -13,11 +13,16 @@ const initial = computed(() => (props.profile.personaName || '?').slice(0, 1).to
 
 <template>
   <div class="header">
-    <img v-if="avatar" class="avatar" :src="avatar" alt="" width="64" height="64" referrerpolicy="no-referrer" />
-    <span v-else class="avatar fallback" aria-hidden="true">{{ initial }}</span>
+    <div class="frame">
+      <img v-if="avatar" class="avatar" :src="avatar" alt="" width="64" height="64" referrerpolicy="no-referrer" />
+      <span v-else class="avatar fallback" aria-hidden="true">{{ initial }}</span>
+    </div>
     <div class="who">
+      <p class="id" aria-hidden="true">{{ profile.steamid }}</p>
       <h1>{{ profile.personaName }}</h1>
-      <a v-if="link" :href="link" target="_blank" rel="noopener noreferrer">{{ t('inventory.profileLink') }}</a>
+      <a v-if="link" :href="link" target="_blank" rel="noopener noreferrer">
+        {{ t('inventory.profileLink') }}<span class="ext" aria-hidden="true">↗</span>
+      </a>
     </div>
   </div>
 </template>
@@ -29,25 +34,60 @@ const initial = computed(() => (props.profile.personaName || '?').slice(0, 1).to
   gap: var(--space-4);
   min-width: 0;
 }
+.frame {
+  padding: 3px;
+  border-radius: calc(var(--radius-lg) + 3px);
+  border: 1px solid var(--accent-border);
+  flex-shrink: 0;
+}
 .avatar {
+  display: block;
   width: 64px;
   height: 64px;
   border-radius: var(--radius-lg);
-  flex-shrink: 0;
   object-fit: cover;
   background: var(--surface-2);
 }
 .fallback {
   display: grid;
   place-items: center;
+  font-family: var(--font-display);
   font-size: var(--text-xl);
-  font-weight: var(--weight-bold);
+  font-weight: var(--weight-black);
   color: var(--accent);
+  background: var(--accent-soft);
 }
 .who { min-width: 0; }
+.id {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: var(--text-2xs);
+  letter-spacing: var(--tracking-wide);
+  color: var(--muted);
+}
 h1 {
-  font-size: var(--text-lg);
+  font-size: var(--text-xl);
+  letter-spacing: var(--tracking-display);
+  line-height: 1.1;
   overflow-wrap: anywhere;
 }
-a { font-size: var(--text-sm); }
+a {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  min-height: var(--tap);
+  margin-block: -10px -12px;
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+  text-decoration: none;
+}
+a:hover { text-decoration: underline; }
+.ext {
+  font-family: var(--font-mono);
+  transition: transform var(--duration-fast) var(--ease-out);
+}
+a:hover .ext { transform: translate(2px, -2px); }
+@media (min-width: 640px) {
+  h1 { font-size: var(--text-2xl); }
+}
 </style>

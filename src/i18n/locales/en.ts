@@ -6,6 +6,7 @@ const en = {
     skipToContent: 'Skip to content',
   },
   footer: {
+    copyright: '© {year} Steam Inventory Value · by Keno',
     disclaimer: 'Not affiliated with Valve Corporation. Steam and game names are trademarks of their owners.',
     prices: 'Prices:',
     privacy: 'No accounts or cookies. IP addresses are only stored hashed, for rate limiting.',
@@ -33,6 +34,11 @@ const en = {
     submit: 'Check inventory',
     resolving: 'Looking up profile…',
     privacyHint: 'The profile and its inventory must be public.',
+    steps: {
+      paste: 'Paste a public Steam profile',
+      pick: 'Pick a game',
+      value: 'See the value in EUR, USD or GBP',
+    },
   },
   game: { picker: 'Choose a game' },
   inventory: {

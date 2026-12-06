@@ -71,14 +71,17 @@ const colorStyle = (i: InventoryItem) => {
   <section class="items card" :aria-label="t('items.title')">
     <div class="toolbar">
       <div class="search">
+        <span class="glass" aria-hidden="true" />
         <label for="item-search" class="sr-only">{{ t('items.search') }}</label>
         <input id="item-search" v-model="query" class="control" type="search" :placeholder="t('items.searchPlaceholder')" autocomplete="off" />
       </div>
       <div class="sort">
         <label for="sort-key" class="sr-only">{{ t('items.sortBy') }}</label>
-        <select id="sort-key" class="control" :value="sortKey" @change="sortKey = ($event.target as HTMLSelectElement).value as SortKey">
-          <option v-for="k in SORT_KEYS" :key="k" :value="k">{{ t('items.sortBy') }}: {{ t(`items.sort.${k}`) }}</option>
-        </select>
+        <span class="select sort-select">
+          <select id="sort-key" class="control" :value="sortKey" @change="sortKey = ($event.target as HTMLSelectElement).value as SortKey">
+            <option v-for="k in SORT_KEYS" :key="k" :value="k">{{ t('items.sortBy') }}: {{ t(`items.sort.${k}`) }}</option>
+          </select>
+        </span>
         <button
           type="button"
           class="control dir"
@@ -98,7 +101,7 @@ const colorStyle = (i: InventoryItem) => {
         </button>
       </div>
     </div>
-    <p class="count muted" aria-live="polite">{{ countLabel }}</p>
+    <p class="count" aria-live="polite">{{ countLabel }}</p>
 
     <p v-if="sorted.length === 0 && query.trim()" class="empty">{{ t('items.noMatch', { q: query.trim() }) }}</p>
 
@@ -109,7 +112,7 @@ const colorStyle = (i: InventoryItem) => {
             <th scope="col" :aria-sort="ariaSort('name')">
               <button type="button" class="th" @click="setSort('name')">{{ t('items.colItem') }} <span aria-hidden="true">{{ arrow('name') }}</span></button>
             </th>
-            <th scope="col" class="num" :aria-sort="ariaSort('quantity')">
+            <th scope="col" class="num hide-sm" :aria-sort="ariaSort('quantity')">
               <button type="button" class="th" @click="setSort('quantity')">{{ t('items.colQty') }} <span aria-hidden="true">{{ arrow('quantity') }}</span></button>
             </th>
             <th scope="col" class="num hide-sm" :aria-sort="ariaSort('unit')">
@@ -128,10 +131,11 @@ const colorStyle = (i: InventoryItem) => {
               <div class="names">
                 <span class="name">{{ i.name }}</span>
                 <span class="type">{{ i.type }}</span>
+                <span v-if="i.quantity > 1" class="qty-inline show-sm"><span class="sr-only">{{ t('items.quantity') }}: </span>×{{ nf.format(i.quantity) }}</span>
                 <StatusBadge :status="i.priceStatus" class="badge" />
               </div>
             </td>
-            <td class="num">{{ nf.format(i.quantity) }}</td>
+            <td class="num qty hide-sm" :class="{ multi: i.quantity > 1 }">{{ nf.format(i.quantity) }}</td>
             <td class="num hide-sm">{{ i.unitPriceCents !== null ? cur.unit(i.unitPriceCents) : '–' }}</td>
             <td class="num strong">{{ i.unitPriceCents !== null ? cur.line(i.unitPriceCents, i.quantity) : '–' }}</td>
           </tr>
@@ -150,56 +154,151 @@ const colorStyle = (i: InventoryItem) => {
 </template>
 
 <style scoped>
+.items { padding: var(--space-5); }
 .toolbar {
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-2);
   align-items: center;
 }
-.search { flex: 1 1 200px; }
-.search .control { width: 100%; }
+.search { position: relative; flex: 1 1 220px; }
+.search .control { width: 100%; padding-left: calc(var(--space-3) + 22px); }
+.glass {
+  position: absolute;
+  left: var(--space-3);
+  top: 50%;
+  width: 12px;
+  height: 12px;
+  margin-top: -8px;
+  border: 1.5px solid var(--muted);
+  border-radius: 50%;
+  pointer-events: none;
+}
+.glass::after {
+  content: '';
+  position: absolute;
+  right: -5px;
+  bottom: -4px;
+  width: 6px;
+  height: 1.5px;
+  background: var(--muted);
+  transform: rotate(45deg);
+}
 .sort { display: flex; gap: var(--space-1); flex: 0 1 auto; min-width: 0; }
-.sort select { min-width: 0; max-width: 100%; }
-.dir { width: 36px; padding-inline: 0; cursor: pointer; }
-.toggle { display: flex; }
-.toggle .control { cursor: pointer; border-radius: 0; }
-.toggle .control:first-child { border-radius: var(--radius-sm) 0 0 var(--radius-sm); }
-.toggle .control:last-child { border-radius: 0 var(--radius-sm) var(--radius-sm) 0; border-left: 0; }
-.toggle .control.on { background: var(--accent-soft); border-color: var(--accent); color: var(--ink); }
-.toggle .control.on + .control { border-left: 1px solid var(--border-strong); }
-.count { margin: var(--space-3) 0; font-size: var(--text-sm); }
-.empty { color: var(--ink-2); padding: var(--space-6) 0; text-align: center; overflow-wrap: anywhere; }
+.sort-select { min-width: 0; max-width: 100%; }
+.dir {
+  width: var(--tap);
+  padding-inline: 0;
+  cursor: pointer;
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--ink-2);
+}
+.dir:hover { color: var(--accent); }
+.toggle {
+  display: flex;
+  border: 1px solid var(--border-control);
+  border-radius: var(--radius-sm);
+  background: var(--field);
+  overflow: hidden;
+}
+.toggle .control {
+  min-height: var(--tap);
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--muted);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+  cursor: pointer;
+  padding-inline: var(--space-4);
+}
+.toggle .control:hover:not(.on) { color: var(--ink); background: var(--surface-2); }
+.toggle .control.on { background: var(--surface-3); color: var(--ink); box-shadow: inset 0 -2px 0 var(--accent); }
+.count {
+  margin: var(--space-4) 0 var(--space-2);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  letter-spacing: var(--tracking-wide);
+  color: var(--muted);
+}
+.empty { color: var(--ink-2); padding: var(--space-8) 0; text-align: center; overflow-wrap: anywhere; }
 
-.table-wrap { overflow-x: auto; }
+.table-wrap { overflow-x: auto; margin-inline: calc(var(--space-2) * -1); }
 table { width: 100%; border-collapse: collapse; }
-th, td { padding: var(--space-2) var(--space-2); border-top: 1px solid var(--border); text-align: left; vertical-align: middle; }
-thead th { border-top: 0; border-bottom: 1px solid var(--border-strong); font-size: var(--text-xs); text-transform: uppercase; letter-spacing: var(--tracking-wide); color: var(--muted); font-weight: var(--weight-semibold); }
-.th { all: unset; cursor: pointer; padding: var(--space-1) 0; }
+th, td { padding: var(--space-3) var(--space-2); border-top: 1px solid var(--border); text-align: left; vertical-align: middle; }
+thead th {
+  border-top: 0;
+  border-bottom: 1px solid var(--border-strong);
+  padding-block: var(--space-1);
+  font-family: var(--font-mono);
+  font-size: var(--text-2xs);
+  text-transform: uppercase;
+  letter-spacing: var(--tracking-eyebrow);
+  color: var(--muted);
+  font-weight: var(--weight-semibold);
+}
+th[aria-sort='ascending'], th[aria-sort='descending'] { color: var(--accent); }
+.th {
+  all: unset;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  min-height: var(--tap);
+  cursor: pointer;
+  transition: color var(--duration-fast);
+}
 .th:hover { color: var(--ink); }
-.th:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
-.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
-.strong { font-weight: var(--weight-semibold); }
+.th:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; border-radius: var(--radius-xs); }
+tbody tr { transition: background var(--duration-fast); }
+tbody tr:hover { background: var(--surface-2); }
+.num {
+  text-align: right;
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  color: var(--ink-2);
+}
+thead .num { font-size: var(--text-2xs); }
+.qty { color: var(--muted); }
+.show-sm { display: none; }
+.qty-inline {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  font-weight: var(--weight-semibold);
+  color: var(--accent);
+}
+.qty.multi { color: var(--accent); }
+.strong { font-weight: var(--weight-semibold); color: var(--ink); }
 .item-cell { display: flex; align-items: center; gap: var(--space-3); min-width: 0; }
-.rarity { width: 3px; align-self: stretch; border-radius: 2px; flex-shrink: 0; }
-.names { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; min-width: 0; }
-.name { font-weight: var(--weight-medium); overflow-wrap: anywhere; }
+.rarity { width: 3px; align-self: stretch; border-radius: 2px; flex-shrink: 0; background: var(--border); }
+.names { display: flex; flex-direction: column; align-items: flex-start; gap: 3px; min-width: 0; }
+.name { font-weight: var(--weight-medium); color: var(--ink); overflow-wrap: anywhere; line-height: var(--leading-snug); }
 .type { font-size: var(--text-xs); color: var(--muted); overflow-wrap: anywhere; }
 
 .grid {
   list-style: none;
-  margin: 0;
+  margin: var(--space-2) 0 0;
   padding: 0;
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 140px), 1fr));
   gap: var(--space-3);
 }
-.more { display: flex; justify-content: center; margin-top: var(--space-4); }
+.more { display: flex; justify-content: center; margin-top: var(--space-5); }
 
 @media (max-width: 560px) {
   .hide-sm { display: none; }
+  .items { padding: var(--space-4); }
+  .table-wrap { margin-inline: 0; }
+  th, td { padding-inline: var(--space-1); }
+  .item-cell { gap: var(--space-2); }
+  .show-sm { display: inline-block; }
+  .item-cell :deep(.icon) { width: 28px; height: 28px; }
+  .num { font-size: var(--text-xs); padding-left: var(--space-3); }
   .toggle { flex: 1 1 100%; }
   .toggle .control { flex: 1; }
   .sort { flex: 1 1 100%; }
-  .sort select { flex: 1; }
+  .sort-select { flex: 1; }
 }
 </style>

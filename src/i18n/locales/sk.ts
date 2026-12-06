@@ -8,6 +8,7 @@ const sk: Messages = {
     skipToContent: 'Preskočiť na obsah',
   },
   footer: {
+    copyright: '© {year} Steam Inventory Value · by Keno',
     disclaimer: 'Nie sme spojení so spoločnosťou Valve Corporation. Steam a názvy hier sú ochranné známky ich vlastníkov.',
     prices: 'Ceny:',
     privacy: 'Bez účtov a cookies. IP adresy ukladáme iba v hashovanej podobe kvôli obmedzeniu počtu požiadaviek.',
@@ -35,6 +36,11 @@ const sk: Messages = {
     submit: 'Zistiť hodnotu',
     resolving: 'Hľadám profil…',
     privacyHint: 'Profil aj inventár musia byť verejné.',
+    steps: {
+      paste: 'Vložte verejný Steam profil',
+      pick: 'Vyberte hru',
+      value: 'Pozrite si hodnotu v EUR, USD alebo GBP',
+    },
   },
   game: { picker: 'Vyber hru' },
   inventory: {

@@ -16,20 +16,20 @@ withDefaults(
 
 <style scoped>
 .row {
-  height: 40px;
-  border-radius: var(--radius-md);
+  height: 52px;
+  border-radius: var(--radius-sm);
 }
 
 .line {
   height: 20px;
   width: 60%;
-  border-radius: var(--radius-sm);
+  border-radius: var(--radius-xs);
 }
 
 .avatar {
-  width: 64px;
-  height: 64px;
-  border-radius: var(--radius-lg);
+  width: 72px;
+  height: 72px;
+  border-radius: calc(var(--radius-lg) + 3px);
   flex-shrink: 0;
 }
 

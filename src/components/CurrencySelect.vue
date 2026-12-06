@@ -10,7 +10,7 @@ const cur = useCurrency(() => props.rates)
 </script>
 
 <template>
-  <label class="currency">
+  <label class="currency select">
     <span class="sr-only">{{ t('currency.label') }}</span>
     <select
       class="control"
@@ -23,3 +23,13 @@ const cur = useCurrency(() => props.rates)
     </select>
   </label>
 </template>
+
+<style scoped>
+.currency .control {
+  min-width: 96px;
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semibold);
+  letter-spacing: var(--tracking-wide);
+}
+</style>

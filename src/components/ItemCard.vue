@@ -15,8 +15,10 @@ const hasValue = computed(() => props.item.unitPriceCents !== null)
 </script>
 
 <template>
-  <li class="cell" :style="color ? { borderTopColor: color } : undefined">
-    <ItemIcon :icon="item.iconUrl" :size="64" />
+  <li class="cell" :style="color ? { '--rarity': color } : undefined">
+    <div class="art">
+      <ItemIcon :icon="item.iconUrl" :size="64" />
+    </div>
     <p class="name" :title="item.name">{{ item.name }}</p>
     <p class="type">{{ item.type }}</p>
     <div class="badges">
@@ -37,6 +39,7 @@ const hasValue = computed(() => props.item.unitPriceCents !== null)
 
 <style scoped>
 .cell {
+  position: relative;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
@@ -44,9 +47,32 @@ const hasValue = computed(() => props.item.unitPriceCents !== null)
   padding: var(--space-3);
   background: var(--surface-2);
   border: 1px solid var(--border);
-  border-top: 3px solid var(--border-strong);
   border-radius: var(--radius-md);
   min-width: 0;
+  overflow: hidden;
+  transition: transform var(--duration-normal) var(--ease-out), border-color var(--duration-fast), box-shadow var(--duration-normal);
+}
+.cell::before {
+  /* rarity rule along the top edge */
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  height: 3px;
+  background: var(--rarity, var(--border-strong));
+}
+.cell:hover {
+  transform: translateY(-2px);
+  border-color: var(--border-strong);
+  box-shadow: var(--shadow-md);
+}
+.art {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  padding: var(--space-2) 0;
+  margin-bottom: var(--space-1);
+  border-radius: var(--radius-sm);
+  background: radial-gradient(closest-side, var(--surface-3), transparent);
 }
 .name {
   margin: var(--space-1) 0 0;
@@ -69,18 +95,30 @@ const hasValue = computed(() => props.item.unitPriceCents !== null)
 .badges { min-height: 1px; }
 .nums {
   margin-top: auto;
-  padding-top: var(--space-2);
+  padding-top: var(--space-3);
   width: 100%;
   display: flex;
   justify-content: space-between;
   align-items: flex-end;
   gap: var(--space-2);
+  border-top: 1px dotted var(--border-strong);
 }
 .qty {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
   font-weight: var(--weight-semibold);
   color: var(--accent);
   font-variant-numeric: tabular-nums;
 }
-.price { margin-left: auto; text-align: right; display: flex; flex-direction: column; font-variant-numeric: tabular-nums; }
-.price small { color: var(--muted); font-size: var(--text-xs); }
+.price {
+  margin-left: auto;
+  text-align: right;
+  display: flex;
+  flex-direction: column;
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  font-variant-numeric: tabular-nums;
+}
+.price strong { font-weight: var(--weight-semibold); }
+.price small { color: var(--muted); font-size: var(--text-2xs); }
 </style>

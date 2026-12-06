@@ -31,7 +31,9 @@ function build() {
         data: props.slices.map((s) => s.eurCents), // EUR: ranking is rate-independent
         backgroundColor: colors.value,
         borderColor: cssVar('--surface'),
-        borderWidth: 2,
+        borderWidth: 3,
+        borderRadius: 2,
+        hoverOffset: 6,
       },
     ],
   }
@@ -47,7 +49,8 @@ function render() {
     options: {
       responsive: true,
       maintainAspectRatio: false,
-      cutout: '62%',
+      cutout: '72%',
+      layout: { padding: 6 },
       plugins: {
         legend: { display: false },
         tooltip: {
@@ -56,6 +59,10 @@ function render() {
           bodyColor: cssVar('--ink-2'),
           borderColor: cssVar('--border-strong'),
           borderWidth: 1,
+          cornerRadius: 6,
+          padding: 10,
+          titleFont: { family: cssVar('--font-body'), weight: 600 },
+          bodyFont: { family: cssVar('--font-mono') },
           callbacks: {
             label: (ctx) => ` ${cur.total(ctx.parsed)} (${pct(props.slices[ctx.dataIndex]!)})`,
           },
@@ -74,16 +81,17 @@ onBeforeUnmount(() => chart?.destroy())
 
 <template>
   <section class="share card" aria-labelledby="share-title">
-    <h2 id="share-title">{{ t('chart.title') }}</h2>
+    <h2 id="share-title" class="card-title">{{ t('chart.title') }}</h2>
     <p v-if="slices.length === 0" class="muted">{{ t('chart.empty') }}</p>
     <div v-else class="body">
       <div class="canvas-box">
         <canvas ref="canvas" role="img" :aria-label="t('chart.ariaLabel')" />
+        <span class="center" aria-hidden="true" :style="{ color: colors[0] }">{{ pct(slices[0]!) }}</span>
       </div>
       <ul class="legend">
-        <li v-for="(s, idx) in slices" :key="s.key">
+        <li v-for="(s, idx) in slices" :key="s.key" :class="{ first: idx === 0 }">
           <span class="swatch" :style="{ background: colors[idx] }" aria-hidden="true" />
-          <span class="lname">{{ label(s) }}</span>
+          <span class="lname" :title="label(s)">{{ label(s) }}</span>
           <span class="pct">{{ pct(s) }}</span>
         </li>
       </ul>
@@ -92,12 +100,45 @@ onBeforeUnmount(() => chart?.destroy())
 </template>
 
 <style scoped>
-h2 { font-size: var(--text-md); margin-bottom: var(--space-3); }
-.body { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-4); }
-.canvas-box { position: relative; width: 190px; height: 190px; flex: 0 0 auto; margin-inline: auto; }
-.legend { list-style: none; margin: 0; padding: 0; flex: 1 1 200px; min-width: 0; }
-.legend li { display: flex; align-items: center; gap: var(--space-2); padding: 3px 0; font-size: var(--text-sm); }
-.swatch { width: 10px; height: 10px; border-radius: 2px; flex-shrink: 0; }
-.lname { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.pct { color: var(--ink-2); font-variant-numeric: tabular-nums; }
+.share { display: flex; flex-direction: column; padding: var(--space-5); }
+h2 { margin-bottom: var(--space-4); }
+.body { flex: 1; display: flex; flex-wrap: wrap; align-items: center; align-content: center; gap: var(--space-5) var(--space-6); }
+.canvas-box { position: relative; width: 200px; height: 200px; flex: 0 0 auto; margin-inline: auto; }
+.center {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+  font-family: var(--font-mono);
+  font-size: var(--text-lg);
+  font-weight: var(--weight-semibold);
+  letter-spacing: -0.03em;
+  color: var(--ink);
+}
+.legend { list-style: none; margin: 0; padding: 0; flex: 1 1 220px; min-width: 0; }
+.legend li {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-2);
+  padding: var(--space-2) 0;
+  font-size: var(--text-sm);
+  border-top: 1px solid var(--border);
+}
+.legend li:first-child { border-top: 0; }
+.swatch { width: 10px; height: 10px; margin-top: 0.35em; border-radius: var(--radius-xs); flex-shrink: 0; }
+.lname {
+  flex: 1;
+  min-width: 0;
+  line-height: var(--leading-snug);
+  color: var(--ink-2);
+  overflow-wrap: anywhere;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.legend li.first .lname { color: var(--ink); }
+.pct { padding-top: 0.1em; font-family: var(--font-mono); font-size: var(--text-xs); color: var(--ink-2); font-variant-numeric: tabular-nums; }
 </style>

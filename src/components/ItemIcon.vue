@@ -17,13 +17,15 @@ const src = computed(() => steamIconUrl(props.icon, props.size >= 64 ? 128 : 64)
     referrerpolicy="no-referrer"
     :width="size"
     :height="size"
-    :style="{ width: size + 'px', height: size + 'px' }"
+    :style="{ '--icon-size': size + 'px' }"
   />
-  <span v-else class="icon placeholder" aria-hidden="true" :style="{ width: size + 'px', height: size + 'px' }" />
+  <span v-else class="icon placeholder" aria-hidden="true" :style="{ '--icon-size': size + 'px' }" />
 </template>
 
 <style scoped>
 .icon {
+  width: var(--icon-size);
+  height: var(--icon-size);
   flex-shrink: 0;
   object-fit: contain;
   border-radius: var(--radius-sm);

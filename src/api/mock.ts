@@ -61,11 +61,13 @@ function totalsOf(list: InventoryItem[]): InventoryTotals {
 /** Realistic fixture for `npm run dev` without functions (VITE_API_MOCK=1). Totals are derived, not hand-typed. */
 export function mockInventory(appid: number, steamid = profile.steamid): InventoryResponse {
   const now = new Date()
+  // Dev-only: `?mockEmpty=1` returns an empty inventory so the empty state can be reproduced.
+  const list = import.meta.env.DEV && new URLSearchParams(window.location.search).get('mockEmpty') === '1' ? [] : items
   return {
     profile: { ...profile, steamid, profileUrl: `https://steamcommunity.com/profiles/${steamid}` },
     appid,
-    items,
-    totals: totalsOf(items),
+    items: list,
+    totals: totalsOf(list),
     truncated: false,
     prices: { source: 'skinport', updatedAt: new Date(now.getTime() - 3 * 3600 * 1000).toISOString(), stale: false },
     fx: { base: 'EUR', rates: { USD: 1.085, GBP: 0.845 }, date: now.toISOString().slice(0, 10) },
