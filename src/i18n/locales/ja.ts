@@ -10,6 +10,8 @@ const ja: Messages = {
     copyright: '© {year} Steam Inventory Value · by Keno',
     disclaimer: '当サイトはValve Corporationとは提携していません。Steamおよび各ゲーム名は、それぞれの所有者の商標です。',
     prices: '価格：',
+    privacyLink: 'プライバシーポリシー',
+    termsLink: '利用規約',
     privacy: 'アカウント登録やCookieは不要です。IPアドレスはレート制限のためにハッシュ化した形でのみ保存されます。',
   },
   common: {

@@ -10,6 +10,8 @@ const zhCN: Messages = {
     copyright: '© {year} Steam Inventory Value · by Keno',
     disclaimer: '本站与 Valve Corporation 无关。Steam 及各游戏名称均为其各自所有者的商标。',
     prices: '价格来源：',
+    privacyLink: '隐私政策',
+    termsLink: '使用条款',
     privacy: '无需注册，不使用 Cookie。IP 地址仅以哈希形式存储，用于请求频率限制。',
   },
   common: {

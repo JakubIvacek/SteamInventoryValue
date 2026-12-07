@@ -8,6 +8,8 @@ const en = {
     copyright: '© {year} Steam Inventory Value · by Keno',
     disclaimer: 'Not affiliated with Valve Corporation. Steam and game names are trademarks of their owners.',
     prices: 'Prices:',
+    privacyLink: 'Privacy Policy',
+    termsLink: 'Terms of Use',
     privacy: 'No accounts or cookies. IP addresses are only stored hashed, for rate limiting.',
   },
   common: {

@@ -10,6 +10,8 @@ const sk: Messages = {
     copyright: '© {year} Steam Inventory Value · by Keno',
     disclaimer: 'Nie sme spojení so spoločnosťou Valve Corporation. Steam a názvy hier sú ochranné známky ich vlastníkov.',
     prices: 'Ceny:',
+    privacyLink: 'Zásady ochrany súkromia',
+    termsLink: 'Podmienky používania',
     privacy: 'Bez účtov a cookies. IP adresy ukladáme iba v hashovanej podobe kvôli obmedzeniu počtu požiadaviek.',
   },
   common: {

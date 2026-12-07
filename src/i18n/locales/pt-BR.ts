@@ -10,6 +10,8 @@ const ptBR: Messages = {
     copyright: '© {year} Steam Inventory Value · by Keno',
     disclaimer: 'Sem vínculo com a Valve Corporation. Steam e os nomes dos jogos são marcas registradas de seus respectivos donos.',
     prices: 'Preços:',
+    privacyLink: 'Política de privacidade',
+    termsLink: 'Termos de uso',
     privacy: 'Sem contas nem cookies. Os endereços IP são armazenados apenas em formato hash, para limitar o número de solicitações.',
   },
   common: {
