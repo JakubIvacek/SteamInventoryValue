@@ -10,7 +10,7 @@
 
 <p align="center">
   <a href="https://steam-inventory-value.vercel.app"><img alt="Live demo" src="https://img.shields.io/badge/live%20demo-steam--inventory--value.vercel.app-3987e5?style=flat-square&logo=vercel&logoColor=white"></a>
-  <img alt="Version" src="https://img.shields.io/badge/version-0.1.0-2b2e33?style=flat-square">
+  <img alt="Version" src="https://img.shields.io/badge/version-0.1.1-2b2e33?style=flat-square">
   <img alt="Vue 3" src="https://img.shields.io/badge/Vue-3-42b883?style=flat-square&logo=vuedotjs&logoColor=white">
   <img alt="TypeScript" src="https://img.shields.io/badge/TypeScript-3178c6?style=flat-square&logo=typescript&logoColor=white">
   <img alt="Supabase" src="https://img.shields.io/badge/Supabase-3ecf8e?style=flat-square&logo=supabase&logoColor=white">
