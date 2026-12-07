@@ -33,6 +33,7 @@ const ptBR: Messages = {
     resolving: 'Buscando perfil…',
     privacyHint: 'O perfil e o inventário precisam ser públicos.',
     note: 'Sem contas · sem cookies · grátis',
+    tryExample: 'Ou experimente um perfil de exemplo',
   },
   inventory: {
     title: '{name} · {game}',

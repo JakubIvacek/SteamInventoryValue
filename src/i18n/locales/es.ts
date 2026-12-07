@@ -33,6 +33,7 @@ const es: Messages = {
     resolving: 'Buscando perfil…',
     privacyHint: 'El perfil y su inventario deben ser públicos.',
     note: 'Sin cuentas · sin cookies · gratis',
+    tryExample: 'O prueba un perfil de ejemplo',
   },
   inventory: {
     title: '{name} · {game}',

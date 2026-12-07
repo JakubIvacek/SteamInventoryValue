@@ -33,6 +33,7 @@ const pl: Messages = {
     resolving: 'Szukam profilu…',
     privacyHint: 'Profil i ekwipunek muszą być publiczne.',
     note: 'Bez kont · bez ciasteczek · za darmo',
+    tryExample: 'Albo wypróbuj przykładowy profil',
   },
   inventory: {
     title: '{name} · {game}',

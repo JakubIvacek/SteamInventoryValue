@@ -33,7 +33,7 @@ Two decisions define it. Prices are never fetched per request: a Supabase edge f
 
 <p align="center">
   <img src="docs/screenshots/home.png" alt="Home page with profile input and game picker" width="100%">
-  <br><em>Home — profile link, vanity name or SteamID64, then pick a game</em>
+  <br><em>Home — profile link, vanity name or SteamID64, then pick a game; or open one of the example inventories</em>
 </p>
 
 <p align="center">
@@ -55,7 +55,7 @@ Two decisions define it. Prices are never fetched per request: a Supabase edge f
 
 ## Features
 
-- **Flexible profile input** — profile URL, vanity name or SteamID64 (`/api/resolve` turns it into a SteamID64)
+- **Flexible profile input** — profile URL, vanity name or SteamID64 (`/api/resolve` turns it into a SteamID64); one-click example inventories on the home page
 - **Four games** — Counter-Strike 2, Dota 2, Team Fortress 2, Rust (Steam Community items are hidden: there is no free bulk price source)
 - **Estimated value** — total, item and stack counts, and per-status counts: priced, approximate, on hold, no price, not marketable
 - **Appraisal receipt** — the top five items with images, the rest folded into one line, the total, and the share of the most valuable item when it is 20 % or more

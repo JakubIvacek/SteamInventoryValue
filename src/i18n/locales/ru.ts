@@ -33,6 +33,7 @@ const ru: Messages = {
     resolving: 'Ищем профиль…',
     privacyHint: 'Профиль и инвентарь должны быть открытыми.',
     note: 'Без аккаунтов · без cookie · бесплатно',
+    tryExample: 'Или попробуйте пример профиля',
   },
   inventory: {
     title: '{name} · {game}',

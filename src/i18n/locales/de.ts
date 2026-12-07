@@ -33,6 +33,7 @@ const de: Messages = {
     resolving: 'Profil wird gesucht…',
     privacyHint: 'Profil und Inventar müssen öffentlich sein.',
     note: 'Keine Konten · keine Cookies · kostenlos',
+    tryExample: 'Oder probier ein Beispielprofil',
   },
   inventory: {
     title: '{name} · {game}',

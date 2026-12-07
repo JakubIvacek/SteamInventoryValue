@@ -33,6 +33,7 @@ const sk: Messages = {
     resolving: 'Hľadám profil…',
     privacyHint: 'Profil aj inventár musia byť verejné.',
     note: 'Bez účtov · bez cookies · zadarmo',
+    tryExample: 'Alebo skús ukážkový profil',
   },
   inventory: {
     title: '{name} · {game}',

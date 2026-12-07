@@ -33,6 +33,7 @@ const ja: Messages = {
     resolving: 'プロフィールを検索中…',
     privacyHint: 'プロフィールとインベントリが公開されている必要があります。',
     note: 'アカウント不要 · Cookie なし · 無料',
+    tryExample: 'またはサンプルプロフィールを試す',
   },
   inventory: {
     title: '{name} · {game}',

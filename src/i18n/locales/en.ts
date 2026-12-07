@@ -31,6 +31,7 @@ const en = {
     resolving: 'Looking up profile…',
     privacyHint: 'The profile and its inventory must be public.',
     note: 'No accounts · no cookies · free',
+    tryExample: 'Or try an example profile',
   },
   inventory: {
     title: '{name} · {game}',

@@ -33,6 +33,7 @@ const zhCN: Messages = {
     resolving: '正在查找个人资料……',
     privacyHint: '个人资料及其库存必须设为公开。',
     note: '无需账号 · 无 Cookie · 免费',
+    tryExample: '或者试试示例个人资料',
   },
   inventory: {
     title: '{name} · {game}',

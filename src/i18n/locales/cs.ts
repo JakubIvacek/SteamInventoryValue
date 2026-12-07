@@ -33,6 +33,7 @@ const cs: Messages = {
     resolving: 'Hledám profil…',
     privacyHint: 'Profil i inventář musí být veřejné.',
     note: 'Bez účtů · bez cookies · zdarma',
+    tryExample: 'Nebo zkus ukázkový profil',
   },
   inventory: {
     title: '{name} · {game}',
