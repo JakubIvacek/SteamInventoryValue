@@ -3,7 +3,7 @@ import type { InventoryItem, InventoryResponse, InventoryTotals, SteamProfile } 
 const profile: SteamProfile = {
   steamid: '76561198000000000',
   personaName: 'Mock Trader',
-  avatarUrl: '',
+  avatarUrl: 'https://avatars.steamstatic.com/fef49e7fa7e1997310d705b2a6158ff8dc1cdfeb_full.jpg',
   profileUrl: 'https://steamcommunity.com/profiles/76561198000000000',
 }
 

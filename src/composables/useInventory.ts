@@ -6,20 +6,13 @@ import { ApiError, fetchInventory } from '../api/client'
 
 const TTL_MS = 5 * 60_000
 const cache = new Map<string, { at: number; data: InventoryResponse }>()
-export const TOP_N = 10
+export const TOP_N = 5
 
 export const isValued = (i: InventoryItem) =>
   i.priceStatus === 'priced' || i.priceStatus === 'approx' || i.priceStatus === 'on_hold'
 
 /** EUR line total in cents; null when the item has no value. */
 export const lineEur = (i: InventoryItem): number | null => (i.unitPriceCents === null ? null : i.unitPriceCents * i.quantity)
-
-export interface ValueSlice {
-  key: string
-  name: string
-  eurCents: number
-  isOther: boolean
-}
 
 export function useInventory(steamid: MaybeRefOrGetter<string>, appid: MaybeRefOrGetter<number>) {
   const data = shallowRef<InventoryResponse | null>(null)
@@ -79,15 +72,5 @@ export function useInventory(steamid: MaybeRefOrGetter<string>, appid: MaybeRefO
       .slice(0, TOP_N)
   })
 
-  /** Top 10 + "other" so the slices add up to totals.valueCents (rate-independent EUR values). */
-  const slices = computed<ValueSlice[]>(() => {
-    const d = data.value
-    if (!d) return []
-    const out: ValueSlice[] = top.value.map((i) => ({ key: i.key, name: i.name, eurCents: lineEur(i) ?? 0, isOther: false }))
-    const rest = d.totals.valueCents - out.reduce((s, x) => s + x.eurCents, 0)
-    if (rest > 0) out.push({ key: 'other', name: '', eurCents: rest, isOther: true })
-    return out
-  })
-
-  return { data, error, loading, reload: () => load(true), top, slices }
+  return { data, error, loading, reload: () => load(true), top }
 }

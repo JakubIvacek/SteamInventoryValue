@@ -25,7 +25,7 @@
 
 ## What is this
 
-Paste a Steam profile (URL, vanity name or SteamID64), pick Counter-Strike 2, Dota 2, Team Fortress 2 or Rust, and get an estimated value of the inventory: a total, the top items, a value-share chart and a searchable, sortable list of every item. Prices come from [Skinport](https://skinport.com) (EUR) and are converted to USD/GBP at the ECB rate. Not affiliated with Valve.
+Paste a Steam profile (URL, vanity name or SteamID64), pick Counter-Strike 2, Dota 2, Team Fortress 2 or Rust, and get an estimated value of the inventory, printed as an appraisal receipt: the top five items, a total, and below it a searchable, sortable list of every item. Prices come from [Skinport](https://skinport.com) (EUR) and are converted to USD/GBP at the ECB rate. Not affiliated with Valve.
 
 Two decisions define it. Prices are never fetched per request: a Supabase edge function refreshes them into Postgres on a schedule (every 6 hours per game, FX daily), so a lookup only has to fetch the inventory itself. And because Steam rate-limits Vercel's egress IPs, inventory pages are fetched through a second Supabase edge function (`steam-inventory`, eu-central-1) that the Vercel API calls as a proxy.
 
@@ -37,13 +37,13 @@ Two decisions define it. Prices are never fetched per request: a Supabase edge f
 </p>
 
 <p align="center">
-  <img src="docs/screenshots/results.png" alt="Inventory results with estimated value, top items and value-share chart" width="100%">
-  <br><em>Results — estimated value, price-coverage breakdown, top items and value share</em>
+  <img src="docs/screenshots/results.png" alt="Inventory results as an appraisal receipt with the top items and the total" width="100%">
+  <br><em>Results — the appraisal receipt: top five items, the rest folded into one line, and the total</em>
 </p>
 
 <p align="center">
-  <img src="docs/screenshots/results-table.png" alt="Searchable, sortable item table" width="100%">
-  <br><em>Item table — search by name, sort by name, quantity, unit price or total; Table/Grid toggle</em>
+  <img src="docs/screenshots/results-table.png" alt="Searchable, sortable list of every item" width="100%">
+  <br><em>Item list — search by name, filter on hold / no price, sort by name, quantity, unit price or total</em>
 </p>
 
 <p align="center">
@@ -51,18 +51,18 @@ Two decisions define it. Prices are never fetched per request: a Supabase edge f
   <br><em>Results at phone width (400 px)</em>
 </p>
 
-<sub>Screenshots use the public Team Fortress 2 inventory of SteamID64 <a href="https://steam-inventory-value.vercel.app/inventory/76561197960435530/440">76561197960435530</a>.</sub>
+<sub>Screenshots use the public Counter-Strike 2 inventory of SteamID64 <a href="https://steam-inventory-value.vercel.app/inventory/76561198152168882/730">76561198152168882</a>.</sub>
 
 ## Features
 
 - **Flexible profile input** — profile URL, vanity name or SteamID64 (`/api/resolve` turns it into a SteamID64)
 - **Four games** — Counter-Strike 2, Dota 2, Team Fortress 2, Rust (Steam Community items are hidden: there is no free bulk price source)
 - **Estimated value** — total, item and stack counts, and per-status counts: priced, approximate, on hold, no price, not marketable
-- **Top items and value share** — ranked top items plus a Chart.js donut of each item's share of the total
-- **Item list** — table or grid view, search by name, sort by name / quantity / unit price / total
+- **Appraisal receipt** — the top five items with images, the rest folded into one line, the total, and the share of the most valuable item when it is 20 % or more
+- **Item list** — search by name, filter on hold / no price, sort by name / quantity / unit price / total; renders 50 rows at a time, so inventories of thousands of items stay fast
 - **Currencies** — EUR, USD, GBP (Skinport EUR converted via Frankfurter/ECB rates)
 - **Trade-held items** — temporarily non-marketable items are valued and included in the total, marked "on hold"
-- **English and Slovak UI** — `vue-i18n`
+- **10 languages** — English, Slovak, Czech, German, Polish, Spanish, Brazilian Portuguese, Russian, Simplified Chinese and Japanese (`vue-i18n`)
 - **Privacy** — no accounts or cookies; IP addresses are only stored hashed, for rate limiting
 - **Fail-soft backend** — every Supabase dependency fails open; cached inventory responses are served from the CDN/DB cache
 
@@ -99,7 +99,7 @@ Env reference (see `.env.example`, `api/_lib/env.ts`):
 
 ## Tech stack
 
-- **Frontend:** Vue 3 + Vite + TypeScript, Chart.js, vue-i18n
+- **Frontend:** Vue 3 + Vite + TypeScript, vue-i18n, IBM Plex (self-hosted via Fontsource)
 - **API:** Vercel Node functions in `api/` (`resolve`, `inventory`, `health`), region `fra1`
 - **Data:** Supabase Postgres (`prices`, `price_sources`, `fx_rates`, `api_cache`, `rate_limits`; RPCs `get_prices`, `rl_hit`, `housekeeping`), pg_cron, two edge functions
 - **Prices:** Skinport suggested price (EUR); FX from Frankfurter (ECB)
@@ -107,7 +107,7 @@ Env reference (see `.env.example`, `api/_lib/env.ts`):
 
 ## Project structure
 
-- `src/` — Vue SPA (`views`/`components`/`composables`, `api/` client + mock, `i18n/locales` en + sk)
+- `src/` — Vue SPA (`views`/`components`/`composables`, `api/` client + mock, `i18n/locales`, 10 languages)
 - `api/` — Vercel functions; `api/_lib/` holds Steam, pricing, cache, rate-limit and env helpers
 - `shared/` — types, game config and SteamID parsing shared by UI and API
 - `supabase/migrations/0001_init.sql` — schema and RPCs

@@ -7,14 +7,14 @@ const year = new Date().getFullYear()
 
 <template>
   <footer class="footer">
-    <div class="container inner">
+    <div class="inner">
       <div class="legal">
         <p>{{ t('footer.disclaimer') }}</p>
         <p>{{ t('footer.privacy') }}</p>
-        <p class="copy">{{ t('footer.copyright', { year }) }}</p>
+        <p>{{ t('footer.copyright', { year }) }}</p>
       </div>
       <p class="source">
-        <span class="eyebrow">{{ t('footer.prices') }}</span>
+        {{ t('footer.prices') }}
         <a href="https://skinport.com" target="_blank" rel="noopener noreferrer">Skinport</a>
       </p>
     </div>
@@ -22,41 +22,10 @@ const year = new Date().getFullYear()
 </template>
 
 <style scoped>
-.footer {
-  border-top: 1px solid var(--border);
-  background: linear-gradient(to bottom, var(--surface), var(--page));
-  font-size: var(--text-sm);
-  color: var(--muted);
-}
-.inner {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  align-items: flex-start;
-  gap: var(--space-4) var(--space-10);
-  padding-block: var(--space-8) var(--space-10);
-}
+.footer { max-width: var(--container); width: 100%; margin: 56px auto 0; padding: 0 24px 32px; }
+.inner { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; padding-top: 14px; border-top: 1px solid var(--rule); font-size: var(--text-sm); color: var(--ink-2); }
+.legal p, .source { margin: 0 0 2px; }
 .legal { max-width: 68ch; }
-.legal p { margin: 0 0 var(--space-1); }
-.legal .copy {
-  margin-top: var(--space-3);
-  font-family: var(--font-mono);
-  font-size: var(--text-xs);
-  letter-spacing: var(--tracking-wide);
-  color: var(--ink-2);
-}
-.source {
-  display: inline-flex;
-  align-items: baseline;
-  gap: var(--space-2);
-  margin: 0;
-}
-.source a {
-  display: inline-flex;
-  align-items: center;
-  min-height: var(--tap);
-  font-family: var(--font-mono);
-  font-weight: var(--weight-medium);
-  margin-block: calc((var(--tap) - 1.5em) / -2);
-}
+a { color: var(--ink); display: inline-flex; align-items: center; min-height: 24px; }
+@media (max-width: 559px) { .footer { padding: 0 16px 28px; } }
 </style>

@@ -2,6 +2,7 @@
 import { computed, onBeforeUnmount, ref, watch } from 'vue'
 import type { ApiErrorCode } from '../../shared/apiTypes.js'
 import { useAppLocale } from '../composables/useAppLocale'
+import Receipt from './Receipt.vue'
 
 const SETTINGS_URL = 'https://steamcommunity.com/my/edit/settings'
 const DEFAULT_RETRY_SEC = 30
@@ -27,6 +28,7 @@ const canRetry = computed(
 )
 
 const remaining = ref(0)
+const clock = computed(() => `${Math.floor(remaining.value / 60)}:${String(remaining.value % 60).padStart(2, '0')}`)
 let timer: ReturnType<typeof setInterval> | null = null
 
 function stop() {
@@ -57,132 +59,44 @@ onBeforeUnmount(stop)
 </script>
 
 <template>
-  <section class="error card" :class="{ soft: isSoft }" role="alert">
-    <div class="head">
-      <span class="sign" aria-hidden="true">{{ isSoft ? '…' : '!' }}</span>
-      <div>
-        <h2>{{ t(`errors.${code}.title`) }}</h2>
-        <p class="body">{{ t(`errors.${code}.body`) }}</p>
-      </div>
+  <Receipt class="slip">
+    <p class="caption">{{ isSoft ? t('receipt.wait') : t('receipt.declined') }}</p>
+    <div v-if="isPrivate" class="stamp private" aria-hidden="true">{{ t('receipt.private') }}</div>
+    <div class="msg" role="alert">
+      <h2>{{ t(`errors.${code}.title`) }}</h2>
+      <p class="body">{{ t(`errors.${code}.body`) }}</p>
     </div>
 
-    <template v-if="isPrivate">
-      <h3 class="steps-title">{{ t('errors.steps') }}</h3>
-      <ol class="steps">
-        <li v-for="n in 3" :key="n">
-          <span class="step-no" aria-hidden="true">{{ String(n).padStart(2, '0') }}</span>
-          <span>{{ t(`errors.${code}.step${n}`) }}</span>
-        </li>
-      </ol>
-      <p class="settings">
-        <a :href="SETTINGS_URL" target="_blank" rel="noopener noreferrer">{{ t('errors.openSettings') }}<span class="ext" aria-hidden="true">↗</span></a>
-      </p>
-    </template>
+    <ol v-if="isPrivate" class="steps">
+      <li v-for="n in 3" :key="n">{{ t(`errors.${code}.step${n}`) }}</li>
+    </ol>
 
-    <p v-if="autoRetry && remaining > 0" class="countdown" aria-live="polite">{{ t('errors.countdown', { n: remaining }) }}</p>
-
-    <p v-if="longWaitMin > 0" class="countdown">{{ t('errors.waitLong', { n: longWaitMin }) }}</p>
+    <div v-if="autoRetry && remaining > 0" class="wait" aria-hidden="true">
+      <div class="mono small">{{ t('receipt.retryingIn') }}</div>
+      <div class="mono clock">{{ clock }}</div>
+    </div>
+    <p v-if="longWaitMin > 0" class="body">{{ t('errors.waitLong', { n: longWaitMin }) }}</p>
 
     <div class="actions">
-      <button v-if="canRetry" type="button" class="btn" @click="retry">
+      <button v-if="canRetry" type="button" class="btn" :class="{ secondary: autoRetry }" @click="retry">
         {{ autoRetry ? t('common.retryNow') : t('common.retry') }}
       </button>
+      <a v-if="isPrivate" :href="SETTINGS_URL" target="_blank" rel="noopener noreferrer">{{ t('errors.openSettings') }}<span aria-hidden="true"> ↗</span></a>
       <slot />
     </div>
-  </section>
+  </Receipt>
 </template>
 
 <style scoped>
-.error {
-  width: 100%;
-  max-width: 680px;
-  margin-inline: auto;
-  padding: var(--space-6) var(--space-5) var(--space-5);
-  border-color: var(--danger-border);
-  border-radius: var(--radius-xl);
-  box-shadow: var(--shadow-md);
-  background:
-    radial-gradient(420px 200px at 0% 0%, var(--danger-soft), transparent 70%),
-    var(--surface);
-  animation: rise var(--duration-slow) var(--ease-out) both;
-}
-.error.soft {
-  border-color: var(--warn-border);
-  background:
-    radial-gradient(420px 200px at 0% 0%, var(--warn-soft), transparent 70%),
-    var(--surface);
-}
-.head { display: flex; gap: var(--space-4); align-items: flex-start; }
-.sign {
-  display: grid;
-  place-items: center;
-  width: 40px;
-  height: 40px;
-  flex-shrink: 0;
-  border-radius: var(--radius-md);
-  background: var(--danger);
-  color: var(--accent-ink);
-  font-family: var(--font-mono);
-  font-size: var(--text-lg);
-  font-weight: var(--weight-bold);
-  line-height: 1;
-}
-.soft .sign { background: var(--warn); }
-h2 { font-size: var(--text-xl); letter-spacing: var(--tracking-display); margin: 2px 0 var(--space-2); }
-p { color: var(--ink-2); margin: 0 0 var(--space-3); }
-.body { margin: 0; max-width: 58ch; }
-.steps-title {
-  margin: var(--space-6) 0 var(--space-2);
-  font-family: var(--font-mono);
-  font-size: var(--text-2xs);
-  font-weight: var(--weight-semibold);
-  text-transform: uppercase;
-  letter-spacing: var(--tracking-eyebrow);
-  color: var(--muted);
-}
-.steps {
-  list-style: none;
-  margin: 0 0 var(--space-3);
-  padding: 0;
-  color: var(--ink-2);
-  border-top: 1px solid var(--border);
-}
-.steps li {
-  display: flex;
-  gap: var(--space-3);
-  padding: var(--space-3) 0;
-  border-bottom: 1px solid var(--border);
-}
-.step-no {
-  font-family: var(--font-mono);
-  font-size: var(--text-xs);
-  font-weight: var(--weight-semibold);
-  color: var(--accent);
-  padding-top: 2px;
-}
-.settings a {
-  display: inline-flex;
-  align-items: center;
-  gap: 2px;
-  min-height: var(--tap);
-  font-weight: var(--weight-medium);
-}
-.ext { font-family: var(--font-mono); }
-.countdown {
-  font-family: var(--font-mono);
-  font-size: var(--text-sm);
-  font-variant-numeric: tabular-nums;
-  color: var(--warn);
-  margin-top: var(--space-4);
-}
-.actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-2);
-  align-items: center;
-  margin-top: var(--space-5);
-}
-@media (min-width: 640px) {
-  .error { padding: var(--space-8); }
-}
+.slip { width: 100%; max-width: 480px; margin-inline: auto; }
+.slip :deep(.paper) { display: flex; flex-direction: column; gap: 12px; }
+.private { right: 22px; top: 58px; }
+h2 { font-size: var(--text-lg); margin-bottom: 8px; }
+.body { margin: 0; font-size: var(--text-body); color: var(--ink-2); }
+.steps { margin: 4px 0 0; padding-left: 22px; display: flex; flex-direction: column; gap: 6px; font-size: var(--text-body); }
+.wait { border: 1.5px dashed var(--rule-dash); padding: 14px; text-align: center; }
+.small { font-size: var(--text-sm); color: var(--ink-2); }
+.clock { font-size: 44px; font-weight: 600; line-height: 1.1; }
+.actions { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; margin-top: 4px; }
+.actions a:not(.btn) { display: inline-flex; align-items: center; min-height: var(--tap); font-size: var(--text-body); }
 </style>

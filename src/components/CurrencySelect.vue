@@ -25,11 +25,5 @@ const cur = useCurrency(() => props.rates)
 </template>
 
 <style scoped>
-.currency .control {
-  min-width: 96px;
-  font-family: var(--font-mono);
-  font-size: var(--text-sm);
-  font-weight: var(--weight-semibold);
-  letter-spacing: var(--tracking-wide);
-}
+.currency .control { min-width: 96px; font-family: var(--font-mono); font-weight: 600; }
 </style>
