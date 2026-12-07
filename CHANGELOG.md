@@ -4,4 +4,4 @@
 
 ### Added
 
-- "← Back" link in the corner of the Privacy Policy and Terms of Use receipts: returns to the previous page, or home on a direct visit (arrow only on narrow screens).
+- Back link on the Privacy Policy and Terms of Use receipts, styled as a red folded-over top-left corner with "← BACK": returns to the previous page, or home on a direct visit.
